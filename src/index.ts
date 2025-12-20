@@ -1,10 +1,24 @@
 // Require the necessary discord.js classes
 import { Client, Events, GatewayIntentBits } from "discord.js";
+import { loadEvents } from "./util/loaders.js";
 
 const token = process.env.DISCORD_TOKEN;
 
 // Create a new client instance
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+const events = await loadEvents(new URL("events/", import.meta.url));
+
+// Register the event handlers
+for (const event of events) {
+  client[event.once ? "once" : "on"](event.name, async (...args) => {
+    try {
+      await event.execute(...args);
+    } catch (error) {
+      console.error(`Error executing event ${String(event.name)}:`, error);
+    }
+  });
+}
 
 // When the client is ready, run this code (only once).
 // The distinction between `client: Client<boolean>` and `readyClient: Client<true>` is important for TypeScript developers.
