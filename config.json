@@ -1,5 +1,5 @@
 {
-  "messageCreateChance": 0.05,
+  "messageCreateChance": 0.005,
   "messageTypeChance": {
     "bauble": 0.8,
     "groupevent": 0.1,
