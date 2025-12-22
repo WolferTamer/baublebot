@@ -18,7 +18,7 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
-    "dev": "nodemon --watch src --exec tsx -r dotenv/config src/index.ts",
+    "dev": "nodemon --exec tsx -r dotenv/config src/index.ts",
     "start": "node --env-file=.env dist/index.js",
     "build": "tsc"
   },
@@ -33,5 +33,12 @@
   "bugs": {
     "url": "https://github.com/WolferTamer/baublebot/issues"
   },
-  "homepage": "https://github.com/WolferTamer/baublebot#readme"
+  "homepage": "https://github.com/WolferTamer/baublebot#readme",
+  "nodemonConfig": {
+    "watch": [
+      "src",
+      "config.json",
+      ".env"
+    ]
+  }
 }
